@@ -1,0 +1,211 @@
+/* The viewer of an exported tour. The rules from .pano on are the Ronin Creative site's (src/styles/globals.css),
+   so both look alike. Change the colours here to suit your own site. */
+@font-face { font-family: "Geologica Variable"; src: url("vendor/geologica.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+:root {
+  --color-paper: oklch(13.5% 0.012 235);
+  --color-paper-2: oklch(17% 0.014 235);
+  --color-ink: oklch(95% 0.006 230);
+  --color-ink-2: oklch(82% 0.012 230);
+  --color-muted: oklch(66% 0.016 230);
+  --color-accent: oklch(89% 0.19 126);
+  --color-accent-ink: oklch(19% 0.04 126);
+  --radius-card: 4px;
+  --radius-pill: 999px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px;
+  --dur-micro: 120ms; --dur-short: 220ms;
+  --scrim: color-mix(in oklab, var(--color-paper) 88%, transparent);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--color-paper-2); }
+body { color: var(--color-ink-2); font: 400 16px/1.5 "Geologica Variable", "Geologica", ui-sans-serif, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+button { font: inherit; }
+p { margin: 0; }
+img, svg { display: block; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.pano-stage { position: absolute; inset: 0; overflow: hidden; background: var(--color-paper-2); }
+.pano-stage--failed > :not(.pano-error) { visibility: hidden; }
+.pano-error { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; }
+.pano-error[hidden] { display: none; }
+.icon-btn { display: inline-grid; place-items: center; width: 48px; height: 48px; border: 0; border-radius: var(--radius-pill); background: var(--scrim); color: var(--color-ink); cursor: pointer; }
+
+.pano { position: absolute; inset: 0; cursor: grab; }
+.pano:active { cursor: grabbing; }
+.pano:focus-visible { outline-offset: -3px; }
+
+/* 360° viewer chrome: name top left, compass top right, scenes and tools bottom centre. */
+.pano-stage { border-radius: var(--radius-card); isolation: isolate; }
+.pano-stage:fullscreen { border-radius: 0; }
+.pano-stage--immersive {
+  --pano-top: max(var(--space-md), env(safe-area-inset-top));
+  --pano-bottom: max(var(--space-md), env(safe-area-inset-bottom));
+}
+.pano-stage--immersive .pano-chip { top: var(--pano-top); }
+.pano-stage--immersive .pano-compass { top: calc(var(--pano-top) + 48px + var(--space-xs)); }
+.pano-stage--immersive .pano-dock { bottom: var(--pano-bottom); }
+.pano-close { position: absolute; top: var(--pano-top); right: var(--space-md); z-index: 1; }
+.pano-chip {
+  position: absolute; top: var(--space-md); left: var(--space-md); max-width: calc(100% - 64px - 3 * var(--space-md));
+  padding: var(--space-2xs) var(--space-sm); border-radius: var(--radius-card); background: var(--scrim);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); pointer-events: none;
+}
+.pano-chip__title { font-size: var(--text-sm, 0.875rem); font-weight: 600; color: var(--color-ink); line-height: 1.3; }
+.pano-chip__hint { font-size: 0.75rem; color: var(--color-muted, var(--color-ink-2)); line-height: 1.3; }
+
+.pano-compass {
+  position: absolute; top: var(--space-md); right: var(--space-md); width: 64px; height: 64px; padding: 0; border: 0;
+  border-radius: 50%; background: transparent; cursor: pointer; transition: transform var(--dur-micro) var(--ease-out);
+}
+.pano-compass:active { transform: scale(0.96); }
+.pano-compass__ring { fill: var(--scrim); stroke: color-mix(in oklab, var(--color-ink) 22%, transparent); stroke-width: 1; }
+.pano-compass__letter { fill: var(--color-ink); font-size: 9px; font-weight: 600; }
+.pano-compass__n { fill: var(--color-accent); font-size: 10px; font-weight: 700; }
+.pano-compass__tick { stroke: color-mix(in oklab, var(--color-ink) 45%, transparent); stroke-width: 1; }
+.pano-compass__needle { fill: var(--color-accent); }
+
+.pano-dock {
+  position: absolute; left: 50%; bottom: var(--space-md); transform: translateX(-50%); max-width: calc(100% - 2 * var(--space-md));
+  display: flex; flex-direction: column; align-items: center; gap: var(--space-xs);
+}
+.pano-thumbs { display: flex; gap: var(--space-xs); max-width: 100%; overflow-x: auto; padding: 2px; scrollbar-width: none; }
+.pano-thumb {
+  position: relative; flex: none; width: 96px; height: 64px; padding: 0; border: 0; border-radius: calc(var(--radius-card) * 0.6);
+  overflow: hidden; background: var(--scrim); cursor: pointer; opacity: 0.72;
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--color-ink) 25%, transparent);
+  transition: opacity var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+}
+.pano-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.pano-thumb:hover { opacity: 1; }
+.pano-thumb[aria-pressed="true"] { opacity: 1; box-shadow: 0 0 0 2px var(--color-accent); }
+.pano-thumb__name {
+  position: absolute; left: 4px; bottom: 4px; min-width: 18px; padding: 0 4px; border-radius: 4px;
+  background: var(--scrim); color: var(--color-ink); font-size: 0.6875rem; font-weight: 600; line-height: 18px; text-align: center;
+}
+.pano-thumb[aria-pressed="true"] .pano-thumb__name { background: var(--color-accent); color: var(--color-paper); }
+
+/* Annotations: pins drawn over the panorama by annotations.js. The point is the middle of the dot. */
+.ann-layer { position: absolute; inset: 0; z-index: 2; overflow: hidden; pointer-events: none; }
+.ann-pin {
+  position: absolute; left: 0; top: 0; transform: translate(-50%, -100%); display: flex; flex-direction: column; align-items: center;
+  gap: 4px; padding: 0 0 5px; border: 0; background: transparent; color: var(--color-ink); cursor: pointer;
+  transition: opacity var(--dur-short) var(--ease-out), visibility var(--dur-short);
+}
+.ann-pin__label {
+  max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 4px 10px;
+  border-radius: calc(var(--radius-card) * 0.6); background: var(--scrim); font-size: 0.8125rem; font-weight: 600; line-height: 1.4;
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  transition: opacity var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+}
+.ann-pin:hover .ann-pin__label, .ann-pin[aria-expanded="true"] .ann-pin__label { background: var(--color-paper); }
+.ann-pin__dot {
+  flex: none; width: 12px; height: 12px; margin-bottom: -11px; border: 2px solid var(--color-ink); border-radius: 50%; background: var(--color-paper);
+}
+.ann-pin[aria-expanded="true"] .ann-pin__dot { background: var(--color-accent); }
+.ann-pin::after { content: ""; position: absolute; left: 50%; bottom: -22px; width: 44px; height: 44px; transform: translateX(-50%); border-radius: 50%; }
+.ann[data-state="hidden"] .ann-pin { opacity: 0; visibility: hidden; pointer-events: none; }
+.ann[data-state="dot"] .ann-pin { pointer-events: none; }
+.ann[data-state="dot"] .ann-pin::after { pointer-events: auto; }
+.ann[data-state="dot"] .ann-pin__label { opacity: 0; }
+.ann[data-state="dot"] .ann-pin:hover .ann-pin__label, .ann[data-state="dot"] .ann-pin:focus-visible .ann-pin__label { opacity: 1; }
+.ann:hover, .ann:focus-within { z-index: 3 !important; }
+.ann-card {
+  position: absolute; left: 0; top: 0; width: 300px; max-height: calc(100% - 24px); display: flex; flex-direction: column; overflow: hidden;
+  border-radius: var(--radius-card); background: var(--color-paper); color: var(--color-ink-2); pointer-events: auto; cursor: auto;
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--color-ink) 18%, transparent);
+}
+.ann-card--sheet {
+  left: 0; right: 0; top: auto; bottom: 0; width: auto; max-height: 70%;
+  border-radius: var(--radius-card) var(--radius-card) 0 0; padding-bottom: env(safe-area-inset-bottom);
+}
+.ann-card__scroll { min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.ann-gallery { position: relative; }
+.ann-gallery__strip {
+  position: relative; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain;
+}
+.ann-gallery__strip::-webkit-scrollbar { display: none; }
+.ann-gallery__slide {
+  flex: 0 0 100%; min-width: 0; height: 180px; padding: 0; border: 0; background: transparent;
+  scroll-snap-align: start; scroll-snap-stop: always; cursor: zoom-in;
+}
+.ann-gallery__slide:focus-visible { outline-offset: -3px; }
+.ann-gallery__slide img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ann-gallery__arrow {
+  position: absolute; top: 50%; width: 40px; height: 40px; margin-top: -20px; padding: 0; border: 0; border-radius: 50%;
+  background: var(--scrim); color: var(--color-ink); font-size: 1.5rem; line-height: 1; cursor: pointer;
+}
+.ann-gallery__arrow--previous { left: 6px; }
+.ann-gallery__arrow--next { right: 6px; }
+.ann-gallery__arrow:disabled { opacity: 0.45; cursor: default; }
+.ann-gallery__count {
+  position: absolute; left: var(--space-xs); bottom: var(--space-xs); padding: 2px 8px; border-radius: var(--radius-pill);
+  background: var(--scrim); color: var(--color-ink); font-size: 0.75rem; line-height: 1.4; font-variant-numeric: tabular-nums;
+}
+.ann-gallery[data-count="1"] .ann-gallery__arrow, .ann-gallery[data-count="1"] .ann-gallery__count { display: none; }
+/* On phones the photos are a low row of thumbnails, so the text below shows at once. */
+.ann-card--sheet .ann-gallery__arrow, .ann-card--sheet .ann-gallery__count { display: none; }
+.ann-card--sheet .ann-gallery__strip { gap: 4px; }
+.ann-card--sheet .ann-gallery__slide { flex-basis: 132px; height: 88px; }
+.ann-card--sheet .ann-gallery[data-count="1"] .ann-gallery__slide { flex-basis: 100%; }
+.ann-full {
+  position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0;
+  overflow: hidden; background: var(--color-paper); color: var(--color-ink); pointer-events: auto;
+}
+.ann-full::backdrop { background: transparent; }
+.ann-full .ann-gallery, .ann-full .ann-gallery__strip { width: 100%; height: 100%; }
+.ann-full .ann-gallery__slide { display: grid; grid-template: 100% / 100%; place-items: center; height: 100%; cursor: default; }
+.ann-full .ann-gallery__slide img { width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; }
+.ann-full .ann-gallery__arrow { width: 48px; height: 48px; margin-top: -24px; }
+.ann-full .ann-gallery__count { left: 50%; bottom: max(var(--space-md), env(safe-area-inset-bottom)); transform: translateX(-50%); }
+.ann-full__close {
+  position: absolute; right: var(--space-sm); top: max(var(--space-sm), env(safe-area-inset-top)); width: 48px; height: 48px; border: 0;
+  border-radius: 50%; background: var(--scrim); color: var(--color-ink); font-size: 1.5rem; line-height: 1; cursor: pointer;
+}
+.ann-card__body { padding: var(--space-sm) 56px var(--space-md) var(--space-md); }
+.ann-card__title { color: var(--color-ink); font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
+.ann-card__text { margin-top: var(--space-2xs); font-size: 0.875rem; line-height: 1.5; white-space: pre-line; overflow-wrap: anywhere; }
+.ann-card__link { display: inline-block; margin-top: var(--space-xs); color: var(--color-accent); font-size: 0.875rem; text-decoration: underline; text-underline-offset: 3px; }
+.ann-card__close {
+  position: absolute; right: 4px; top: 4px; width: 44px; height: 44px; border: 0; border-radius: 50%;
+  background: var(--scrim); color: var(--color-ink); font-size: 1.375rem; line-height: 1; cursor: pointer;
+}
+@media (prefers-reduced-motion: reduce) { .ann-pin, .ann-pin__label { transition: none; } }
+
+.pano-toolbar {
+  display: flex; gap: 2px; padding: 4px; border-radius: var(--radius-pill); background: var(--scrim);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+}
+.pano-tool {
+  display: inline-grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: var(--radius-pill);
+  background: transparent; color: var(--color-ink); cursor: pointer;
+  transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+.pano-tool:hover { background: color-mix(in oklab, var(--color-ink) 12%, transparent); }
+.pano-tool:active { transform: scale(0.94); }
+.pano-tool:disabled { opacity: 0.45; cursor: not-allowed; }
+.pano-tool[aria-pressed="true"] { color: var(--color-accent); }
+.share-link { position: relative; display: inline-flex; }
+.share-note {
+  position: absolute; right: 50%; bottom: calc(100% + var(--space-xs)); translate: 50% 0; padding: var(--space-2xs) var(--space-xs);
+  border-radius: var(--radius-pill); background: var(--color-accent); color: var(--color-accent-ink);
+  font-size: 0.75rem; line-height: 1.3; white-space: nowrap; pointer-events: none;
+}
+@media (max-width: 639px) {
+  .pano-compass { width: 52px; height: 52px; }
+  .pano-compass svg { width: 52px; height: 52px; }
+  .pano-thumb { width: 72px; height: 48px; }
+  /* Seven tools fit a narrow phone by giving up a little width each. */
+  .pano-toolbar { max-width: 100%; }
+  .pano-tool { flex: 0 1 44px; width: 44px; min-width: 32px; height: 44px; }
+}
+
+/* Only an embedded tour has corners to round. */
+.pano-stage { border-radius: 0; }
+/* Each button holds all the icons it can show; data-icon picks one. */
+.pano-tool svg { display: none; }
+.pano-tool[data-icon="plus"] .i-plus, .pano-tool[data-icon="minus"] .i-minus, .pano-tool[data-icon="play"] .i-play, .pano-tool[data-icon="pause"] .i-pause,
+.pano-tool[data-icon="reset"] .i-reset, .pano-tool[data-icon="pin"] .i-pin, .pano-tool[data-icon="pin-off"] .i-pin-off, .pano-tool[data-icon="share"] .i-share,
+.pano-tool[data-icon="check"] .i-check, .pano-tool[data-icon="maximize"] .i-maximize, .pano-tool[data-icon="minimize"] .i-minimize { display: block; }
+@media (max-width: 639px) { .pano-chip__hint { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: 0.01ms !important; } }

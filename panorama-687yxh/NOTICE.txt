@@ -1,0 +1,5 @@
+This tour uses Marzipano (https://www.marzipano.net), Copyright 2016 Google Inc.,
+licensed under the Apache License, Version 2.0 (vendor/LICENSE-marzipano.txt).
+It uses the Geologica typeface, licensed under the SIL Open Font License 1.1
+(vendor/LICENSE-geologica.txt).
+Made with OpenPanoStudio.
