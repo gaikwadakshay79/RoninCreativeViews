@@ -1,1 +1,225 @@
-Hello
+---
+layout: null
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#04090c">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex">
+<meta name="description" content="360° aerial tours by Ronin Creative.">
+<title>360° Tours | Ronin Creative</title>
+<link rel="icon" href="assets/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/geologica.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Tokens and component rules are the Ronin Creative site's (src/styles/globals.css). */
+@font-face { font-family: "Geologica Variable"; src: url("assets/geologica.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+:root {
+  color-scheme: dark;
+  --color-paper: oklch(13.5% 0.012 235);
+  --color-paper-2: oklch(17% 0.014 235);
+  --color-paper-3: oklch(21% 0.016 235);
+  --color-ink: oklch(95% 0.006 230);
+  --color-ink-2: oklch(82% 0.012 230);
+  --color-muted: oklch(66% 0.016 230);
+  --color-rule: oklch(27% 0.014 235);
+  --color-rule-2: oklch(34% 0.016 235);
+  --color-field: oklch(52% 0.016 232);
+  --color-accent: oklch(89% 0.19 126);
+  --color-accent-hi: oklch(93% 0.17 126);
+  --color-accent-ink: oklch(19% 0.04 126);
+  --text-sm: 0.875rem; --text-body: 1.0625rem; --text-lg: 1.25rem;
+  --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
+  --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem);
+  --text-section: clamp(2rem, 2.5vw + 1rem, 3.5rem);
+  --text-display: clamp(2.75rem, 5vw + 1rem, 5.25rem);
+  --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px;
+  --radius-pill: 999px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-micro: 120ms; --dur-short: 220ms;
+  --container: 1440px; --gutter: 64px; --section-gap: 144px; --section-gap-s: 120px; --gap-columns: 32px; --header-h: 76px; --contact-bar-h: 72px;
+}
+@media (max-width: 60rem) { :root { --gutter: 24px; --section-gap: 96px; --section-gap-s: 80px; --header-h: 68px; } }
+@media (max-width: 40rem) { :root { --gutter: 20px; --section-gap: 80px; --section-gap-s: 64px; --gap-columns: 16px; --contact-bar-h: 60px; } }
+*, *::before, *::after { box-sizing: border-box; }
+html { scrollbar-color: var(--color-muted) var(--color-paper); scroll-padding-block: var(--header-h) calc(var(--contact-bar-h) + 16px); -webkit-text-size-adjust: 100%; }
+body {
+  display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; margin: 0; background: var(--color-paper); color: var(--color-ink-2);
+  font-family: "Geologica Variable", "Geologica", ui-sans-serif, system-ui, sans-serif; font-size: var(--text-body); font-weight: 300; line-height: 1.6;
+  font-variation-settings: "SHRP" 0; font-synthesis: none; -webkit-font-smoothing: antialiased;
+}
+::selection { background: color-mix(in oklab, var(--color-accent) 24%, transparent); color: var(--color-ink); }
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+p, h1, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+.shell { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
+
+.site-header { position: sticky; top: 0; z-index: 1; height: var(--header-h); background: var(--color-paper); box-shadow: inset 0 -1px 0 var(--color-rule); }
+.site-header .shell { display: flex; align-items: center; justify-content: space-between; gap: var(--space-lg); height: 100%; }
+.wordmark { display: inline-flex; align-items: center; gap: 0.35em; color: var(--color-ink); font-size: var(--text-lg); font-weight: 400; font-variation-settings: "SHRP" 100; letter-spacing: -0.02em; line-height: 1; text-decoration: none; white-space: nowrap; }
+.wordmark span { color: var(--color-ink-2); font-weight: 300; }
+.wordmark__mark { display: block; width: auto; height: 2.6em; margin-right: 0.15em; flex: none; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 var(--space-md); border: 0; border-radius: var(--radius-pill);
+  background: var(--color-accent); color: var(--color-accent-ink); font: inherit; font-size: var(--text-sm); font-weight: 400; line-height: 1; white-space: nowrap; text-decoration: none; cursor: pointer;
+  transition: background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+.btn:active { transform: translateY(1px) scale(0.985); }
+
+main { flex: 1; padding-block: var(--section-gap); }
+h1 { color: var(--color-ink); font-size: var(--text-display); font-weight: 300; font-variation-settings: "SHRP" 100; letter-spacing: -0.035em; line-height: 1; text-wrap: balance; }
+.lead { max-width: 52ch; margin-top: var(--space-lg); font-size: var(--text-lead); line-height: 1.45; text-wrap: pretty; }
+.tours { margin-top: var(--space-2xl); }
+.tours li { border-top: 1px solid var(--color-rule); }
+.tours li:last-child { border-bottom: 1px solid var(--color-rule); }
+.tour { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--space-2xs) var(--space-lg); padding-block: var(--space-lg); color: inherit; text-decoration: none; transition: background-color var(--dur-short) var(--ease-out); }
+.tour__name { color: var(--color-ink); font-size: var(--text-title); font-weight: 400; font-variation-settings: "SHRP" 100; letter-spacing: -0.02em; line-height: 1.2; overflow-wrap: anywhere; }
+.tour__folder { grid-column: 1; color: var(--color-muted); font-size: var(--text-sm); font-weight: 400; line-height: 1.4; overflow-wrap: anywhere; }
+.tour__go { grid-column: 2; grid-row: 1 / span 2; display: grid; place-items: center; width: 48px; height: 48px; border-radius: var(--radius-pill); box-shadow: inset 0 0 0 1px var(--color-field); color: var(--color-ink); transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover { background: var(--color-accent-hi); transform: translateY(-1px); }
+  .tour:hover { background: var(--color-paper-2); }
+  .tour:hover .tour__go { background: var(--color-accent); color: var(--color-accent-ink); box-shadow: none; }
+}
+.state { margin-top: var(--space-2xl); padding-top: var(--space-lg); border-top: 1px solid var(--color-rule); }
+
+h2 { margin: 0; color: var(--color-ink); font-size: var(--text-section); font-weight: 300; font-variation-settings: "SHRP" 100; letter-spacing: -0.035em; line-height: 1.04; }
+.work { margin-top: var(--section-gap); }
+.work .tours { margin-top: var(--space-xl); }
+
+.site-footer { padding-block: var(--section-gap-s) calc(var(--contact-bar-h) + env(safe-area-inset-bottom) + var(--space-lg)); border-top: 1px solid var(--color-rule); }
+.site-footer ul { display: flex; flex-direction: column; gap: var(--space-xs); margin-top: var(--space-sm); font-size: 1rem; }
+.site-footer li { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--space-xs); }
+.site-footer__head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-xl); }
+.statement { max-width: 24ch; color: var(--color-ink); font-size: var(--text-section); font-weight: 300; font-variation-settings: "SHRP" 100; letter-spacing: -0.035em; line-height: 1.08; text-wrap: balance; }
+.footer-mark { display: block; width: auto; height: clamp(72px, 9vw, 132px); flex: none; opacity: 0.8; }
+.site-footer__grid { display: grid; grid-template-columns: 3fr 4fr 2fr 3fr; gap: var(--space-xl) var(--gap-columns); margin-top: var(--space-2xl); }
+.site-footer__about { font-size: 1rem; }
+.site-footer__end { margin-top: var(--space-2xl); padding-top: var(--space-lg); border-top: 1px solid var(--color-rule); color: var(--color-muted); font-size: var(--text-sm); }
+.label { color: var(--color-muted); font-size: var(--text-sm); font-weight: 400; line-height: 1.4; }
+.accent { color: var(--color-accent); flex: none; }
+.link {
+  color: var(--color-ink); text-decoration: none; overflow-wrap: anywhere; padding-bottom: 2px;
+  background: linear-gradient(var(--color-ink), var(--color-ink)) 0 100% / 0 1px no-repeat, linear-gradient(var(--color-rule-2), var(--color-rule-2)) 0 100% / 100% 1px no-repeat;
+  transition: background-size var(--dur-short) var(--ease-out);
+}
+.link:hover, .link:focus-visible { background-size: 100% 1px, 100% 1px; }
+.link--icon { display: inline-flex; align-items: center; gap: var(--space-xs); }
+@media (max-width: 64rem) { .site-footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .site-footer__about { grid-column: 1 / -1; max-width: 36ch; } }
+@media (max-width: 40rem) { .footer-mark { display: none; } .site-footer__grid > div:nth-of-type(1) { grid-column: 1 / -1; grid-row: 2; } }
+
+.icon-btn { display: inline-grid; place-items: center; border-radius: var(--radius-pill); color: var(--color-ink); box-shadow: inset 0 0 0 1px var(--color-field); text-decoration: none; transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out); }
+.icon-btn:hover { background: var(--color-paper-3); }
+.contact-bar { position: fixed; inset: auto 0 0 0; z-index: 1; height: calc(var(--contact-bar-h) + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom); background: var(--color-paper); box-shadow: inset 0 1px 0 var(--color-rule); }
+.contact-bar__inner { display: flex; height: 100%; align-items: center; justify-content: space-between; gap: var(--space-md); }
+.contact-bar__details { display: flex; min-width: 0; flex-direction: column; gap: 2px; font-size: var(--text-sm); line-height: 1.3; }
+.contact-bar__email, .contact-bar__person { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.contact-bar__email { color: var(--color-ink); text-decoration: none; }
+.contact-bar__person { color: var(--color-muted); }
+.contact-bar__person a { color: inherit; text-decoration: none; }
+.contact-bar__email:hover, .contact-bar__person a:hover, .contact-bar__btn:hover { color: var(--color-accent); }
+.contact-bar__actions { display: flex; flex: none; align-items: center; gap: var(--space-xs); }
+.contact-bar__btn { position: relative; width: 44px; height: 44px; }
+@media (max-width: 40rem) {
+  .contact-bar__inner { gap: var(--space-xs); padding-inline: var(--space-sm); }
+  .contact-bar__details { font-size: clamp(0.6875rem, 3.2vw, 0.8125rem); }
+  .contact-bar__actions { gap: var(--space-2xs); }
+  .contact-bar__btn { width: 36px; height: 36px; }
+  .contact-bar__btn::after { content: ""; position: absolute; inset: -4px -2px; }
+}
+@media (max-width: 22rem) {
+  .contact-bar__inner { padding-inline: var(--space-xs); }
+  .contact-bar__btn { width: 32px; height: 32px; }
+  .contact-bar__btn::after { inset: -6px -2px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="shell">
+    <a class="wordmark" href="https://ronincreative.in/" aria-label="Ronin Creative, main site"><img class="wordmark__mark" src="assets/mark.svg" width="55" height="52" alt="">Ronin <span>Creative</span></a>
+    <a class="btn" href="https://ronincreative.in/contact/">Let's Talk</a>
+  </div>
+</header>
+
+<main class="shell">
+  <h1>360° Tours</h1>
+  <p class="lead">Choose your tour. Private tours ask for the password you were given.</p>
+  {%- comment %}
+    GitHub Pages builds this page on every push to main (Jekyll). Each top-level folder with an
+    index.html is listed, so pasting a tour in and pushing is enough. A protected tour (it has a
+    lock.json) ends in a random code, which is left out of its title.
+  {% endcomment -%}
+  {%- assign tours = 0 -%}
+  {%- assign found = site.static_files | where: "name", "index.html" | sort: "path" -%}
+  {%- capture rows -%}
+    {%- for file in found -%}
+      {%- assign parts = file.path | split: "/" -%}
+      {%- if parts.size == 3 -%}
+        {%- assign folder = parts[1] -%}
+        {%- assign lock = "/" | append: folder | append: "/lock.json" -%}
+        {%- assign locked = site.static_files | where: "path", lock -%}
+        {%- assign words = folder | replace: "_", "-" | replace: " ", "-" | split: "-" -%}
+        {%- assign keep = words.size -%}
+        {%- if locked.size > 0 and words.size > 1 and words.last.size == 6 -%}{%- assign keep = words.size | minus: 1 -%}{%- endif -%}
+        {%- capture title -%}
+          {%- for word in words limit: keep -%}
+            {%- assign first = word | slice: 0, 1 | upcase -%}
+            {%- assign rest = word | remove_first: word -%}
+            {%- if word.size > 1 -%}{%- assign rest = word | slice: 1, 200 -%}{%- endif -%}
+            {{ first }}{{ rest }}{% unless forloop.last %} {% endunless %}
+          {%- endfor -%}
+        {%- endcapture -%}
+        {%- assign tours = tours | plus: 1 %}
+    <li><a class="tour" href="{{ folder | url_encode | replace: "+", "%20" }}/"><span class="tour__name">{{ title | escape }}</span><span class="tour__folder">{{ folder | escape }}</span><span class="tour__go" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endcapture %}
+  {% if tours > 0 -%}
+  <ul class="tours" aria-label="Tours">{{ rows }}
+  </ul>
+  {%- else -%}
+  <p class="state">No tours yet.</p>
+  {%- endif %}
+  <section class="work" aria-labelledby="work-title">
+    <h2 id="work-title">Rohan's Work</h2>
+    <ul class="tours">
+    <li><a class="tour" href="https://ronincreative.in/portfolio/"><span class="tour__name">Portfolio</span><span class="tour__folder">Aerial work and photography</span><span class="tour__go" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+    <li><a class="tour" href="https://ronincreative.in/portfolio/splendid-valley-retreat-panshet/"><span class="tour__name">Splendid Valley Retreat, Panshet</span><span class="tour__folder">Project</span><span class="tour__go" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+    <li><a class="tour" href="https://www.instagram.com/ronin_creative" target="_blank" rel="noreferrer"><span class="tour__name">Instagram</span><span class="tour__folder">@ronin_creative</span><span class="tour__go" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="shell">
+    <div class="site-footer__head">
+      <p class="statement">Perspective Beyond the Ordinary.</p>
+      <img class="footer-mark" src="assets/mark.svg" width="139" height="132" alt="">
+    </div>
+    <div class="site-footer__grid">
+      <nav aria-label="Footer"><p class="label">Pages</p><ul><li><a class="link" href="https://ronincreative.in/">Home</a></li><li><a class="link" href="https://ronincreative.in/about/">About</a></li><li><a class="link" href="https://ronincreative.in/services/">Services</a></li><li><a class="link" href="https://ronincreative.in/portfolio/">Portfolio</a></li><li><a class="link" href="https://ronincreative.in/contact/">Contact</a></li></ul></nav>
+      <div><p class="label">Contact</p><ul><li><a class="link" href="mailto:creativesbyronin@gmail.com">creativesbyronin@gmail.com</a></li><li><a class="link" href="tel:+919767558441" aria-label="Call +91 97675 58441">+91 97675 58441</a> <span class="label" aria-hidden="true">·</span> <a class="link link--icon" href="https://wa.me/919767558441" aria-label="Message +91 97675 58441 on WhatsApp" target="_blank" rel="noreferrer"><svg class=accent width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/></svg>WhatsApp</a></li><li><a class="link" href="tel:+919881448441" aria-label="Call +91 98814 48441">+91 98814 48441</a> <span class="label" aria-hidden="true">·</span> <a class="link link--icon" href="https://wa.me/919881448441" aria-label="Message +91 98814 48441 on WhatsApp" target="_blank" rel="noreferrer"><svg class=accent width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/></svg>WhatsApp</a></li></ul></div>
+      <div><p class="label">Follow</p><ul><li><a class="link link--icon" href="https://www.instagram.com/ronin_creative" target="_blank" rel="noreferrer"><svg class=accent width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3.25"/><path d="M16.5 7.5v.01"/></svg>Instagram</a></li></ul></div>
+      <p class="site-footer__about">Ronin Creative brings together photography and drone expertise to capture compelling visuals from perspectives that stand apart.</p>
+    </div>
+    <p class="site-footer__end">© {{ site.time | date: "%Y" }} Ronin Creative</p>
+  </div>
+</footer>
+
+<aside class="contact-bar" aria-label="Contact Ronin Creative">
+  <div class="shell contact-bar__inner">
+    <div class="contact-bar__details">
+      <a class="contact-bar__email" href="mailto:creativesbyronin@gmail.com">creativesbyronin@gmail.com</a>
+      <p class="contact-bar__person">Rohan K.<span aria-hidden="true"> | </span><a href="tel:+919767558441" aria-label="Call +91 97675 58441">+91 97675 58441</a></p>
+    </div>
+    <ul class="contact-bar__actions"><li><a class="icon-btn contact-bar__btn" href="mailto:creativesbyronin@gmail.com" aria-label="Email" title="Email"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></a></li><li><a class="icon-btn contact-bar__btn" href="https://www.instagram.com/ronin_creative" aria-label="Instagram" title="Instagram" target="_blank" rel="noreferrer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3.25"/><path d="M16.5 7.5v.01"/></svg></a></li><li><a class="icon-btn contact-bar__btn" href="https://wa.me/919767558441" aria-label="WhatsApp" title="WhatsApp" target="_blank" rel="noreferrer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/></svg></a></li><li><a class="icon-btn contact-bar__btn" href="tel:+919767558441" aria-label="Call" title="Call"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a></li></ul>
+  </div>
+</aside>
+</body>
+</html>
