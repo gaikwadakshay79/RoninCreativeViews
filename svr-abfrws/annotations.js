@@ -368,7 +368,8 @@ function mountAnnotations(options) {
     for (const pin of pins) {
       const at = view.coordinatesToScreen({ yaw: pin.item.yaw, pitch: pin.item.pitch }, {});
       // Off screen counts as hidden: a pin nobody can see must not take keyboard focus.
-      const inside = at.x !== null && at.y !== null && at.x >= 0 && at.x <= width && at.y >= 0 && at.y <= height;
+      // Marzipano returns null for directions behind the camera.
+      const inside = !!at && Number.isFinite(at.x) && Number.isFinite(at.y) && at.x >= 0 && at.x <= width && at.y >= 0 && at.y <= height;
       pin.at = at;
       pin.visible = shown && inside && inZoomRange(pin.item, zoom, pin.state !== 'hidden');
       if (!pin.visible) continue;
